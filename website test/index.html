@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Bhawana Madawa" />
+    <title>Obrolin — Kartu Pemantik Obrolan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Jika memindahkan semua file ke 1 folder, ubah menjadi href="style.css" -->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- Latar Ambient Dinamis -->
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+    <div class="bg-orb orb-3" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- Canvas Konfeti Saat Deck Selesai -->
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- ==================== INTRO MASKOT KARTU REMI ==================== -->
+    <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+      <div class="intro-backdrop"></div>
+      <div class="speed-lines" id="speedLines">
+        <span></span><span></span><span></span><span></span> <span></span
+        ><span></span><span></span><span></span>
+      </div>
+
+      <div class="intro-track" id="introTrack">
+        <div class="track-glow-line"></div>
+        <div class="skid-mark" id="skidMark"></div>
+        <div class="dust-layer" id="dustLayer"></div>
+
+        <!-- Aktor Maskot Kartu Remi -->
+        <div class="mascot-runner" id="mascotRunner">
+          <div class="mascot-burst" id="mascotBurst">
+            <span class="spark sp-1">✦</span>
+            <span class="spark sp-2">★</span>
+            <span class="spark sp-3">✦</span>
+            <span class="spark sp-4">●</span>
+          </div>
+
+          <div class="mascot-ground-shadow"></div>
+
+          <div class="mascot-body-motion">
+            <svg
+              class="mascot-svg"
+              viewBox="0 0 220 260"
+              width="176"
+              height="208"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="introCardFill"
+                  x1="56"
+                  y1="34"
+                  x2="164"
+                  y2="182"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stop-color="#fffdf9" />
+                  <stop offset="100%" stop-color="#efe6d8" />
+                </linearGradient>
+                <linearGradient id="introSuitGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff6b4a" />
+                  <stop offset="100%" stop-color="#e63946" />
+                </linearGradient>
+                <linearGradient id="introShoeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ff6b4a" />
+                  <stop offset="100%" stop-color="#ff9f43" />
+                </linearGradient>
+              </defs>
+
+              <!-- Lengan Belakang (kiri) -->
+              <g transform="translate(64, 114)">
+                <g class="limb arm-back-upper">
+                  <path
+                    d="M0 0 L0 26"
+                    stroke="#1f2538"
+                    stroke-width="11"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M0 0 L0 26"
+                    stroke="#2c344d"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                  />
+                  <g transform="translate(0, 26)">
+                    <g class="limb arm-back-fore">
+                      <path
+                        d="M0 0 L0 22"
+                        stroke="#1f2538"
+                        stroke-width="10"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M0 0 L0 22"
+                        stroke="#2c344d"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="0"
+                        cy="24"
+                        r="8"
+                        fill="#ffffff"
+                        stroke="#1f2538"
+                        stroke-width="2.6"
+                      />
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Kaki Belakang -->
+              <g transform="translate(95, 178)">
+                <g class="limb leg-back-thigh">
+                  <path
+                    d="M0 0 L0 28"
+                    stroke="#191e2e"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M0 0 L0 28"
+                    stroke="#283047"
+                    stroke-width="8"
+                    stroke-linecap="round"
+                  />
+                  <g transform="translate(0, 28)">
+                    <g class="limb leg-back-shin">
+                      <path
+                        d="M0 0 L0 25"
+                        stroke="#191e2e"
+                        stroke-width="11"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M0 0 L0 25"
+                        stroke="#283047"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                      />
+                      <g transform="translate(-7, 21)">
+                        <path
+                          d="M2 0 L14 0 C22 0 28 5 29 10 L0 10 C0 5 0 2 2 0 Z"
+                          fill="#d94e34"
+                          stroke="#191e2e"
+                          stroke-width="2.4"
+                        />
+                        <path
+                          d="M0 8 L29 8 L29 11.5 L0 11.5 Z"
+                          fill="#ffffff"
+                          stroke="#191e2e"
+                          stroke-width="1.8"
+                        />
+                        <path
+                          d="M10 3 L19 5"
+                          stroke="#fff"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                        />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Kaki Depan -->
+              <g transform="translate(125, 178)">
+                <g class="limb leg-front-thigh">
+                  <path
+                    d="M0 0 L0 28"
+                    stroke="#1f2538"
+                    stroke-width="12.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M0 0 L0 28"
+                    stroke="#36415c"
+                    stroke-width="8"
+                    stroke-linecap="round"
+                  />
+                  <g transform="translate(0, 28)">
+                    <g class="limb leg-front-shin">
+                      <path
+                        d="M0 0 L0 25"
+                        stroke="#1f2538"
+                        stroke-width="11.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M0 0 L0 25"
+                        stroke="#36415c"
+                        stroke-width="7.5"
+                        stroke-linecap="round"
+                      />
+                      <g transform="translate(-7, 21)">
+                        <path
+                          d="M2 0 L14 0 C22 0 29 5 30 10 L0 10 C0 5 0 2 2 0 Z"
+                          fill="url(#introShoeGrad)"
+                          stroke="#1f2538"
+                          stroke-width="2.4"
+                        />
+                        <path
+                          d="M0 8 L30 8 L30 11.5 L0 11.5 Z"
+                          fill="#ffffff"
+                          stroke="#1f2538"
+                          stroke-width="1.8"
+                        />
+                        <path
+                          d="M10 3 L20 5"
+                          stroke="#fff"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                        />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Pita Ikat Kepala Berkibar di Belakang -->
+              <g class="headband-tails">
+                <path
+                  class="tail-top"
+                  d="M58 55 Q34 45 14 54 Q28 60 58 63 Z"
+                  fill="#ff5e4d"
+                  stroke="#1f2538"
+                  stroke-width="2"
+                />
+                <path
+                  class="tail-bot"
+                  d="M58 61 Q30 66 16 78 Q34 76 58 67 Z"
+                  fill="#ff8a4c"
+                  stroke="#1f2538"
+                  stroke-width="2"
+                />
+              </g>
+
+              <!-- Badan Kartu Remi -->
+              <g class="card-torso">
+                <rect
+                  x="52"
+                  y="37"
+                  width="108"
+                  height="148"
+                  rx="16"
+                  fill="#d8cbb8"
+                  stroke="#1f2538"
+                  stroke-width="3"
+                />
+                <rect
+                  x="56"
+                  y="34"
+                  width="108"
+                  height="148"
+                  rx="16"
+                  fill="url(#introCardFill)"
+                  stroke="#1f2538"
+                  stroke-width="3"
+                />
+                <rect
+                  x="64"
+                  y="42"
+                  width="92"
+                  height="132"
+                  rx="11"
+                  stroke="rgba(230,57,70,0.22)"
+                  stroke-width="1.5"
+                  stroke-dasharray="4 3"
+                />
+
+                <!-- Ikat kepala sporty -->
+                <path
+                  d="M56 54 L164 54 L164 64 L56 64 Z"
+                  fill="url(#introSuitGrad)"
+                />
+                <path d="M56 54 L164 54" stroke="#1f2538" stroke-width="2" />
+                <path d="M56 64 L164 64" stroke="#1f2538" stroke-width="2" />
+                <path
+                  d="M98 59 L122 59"
+                  stroke="#ffe5d0"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity="0.85"
+                />
+
+                <!-- Indeks Sudut Kartu Atas-Kiri (A ♥) -->
+                <text
+                  x="69"
+                  y="81"
+                  fill="#e63946"
+                  font-family="Space Grotesk, sans-serif"
+                  font-weight="800"
+                  font-size="18"
+                >
+                  A
+                </text>
+                <path
+                  d="M75 88 c0-2.8 3.6-4.2 5-1.5 c1.4-2.7 5-1.3 5 1.5 c0 3.4-5 6.4-5 6.4 s-5-3-5-6.4 Z"
+                  fill="#e63946"
+                />
+
+                <!-- Indeks Sudut Kartu Bawah-Kanan (terbalik) -->
+                <g transform="rotate(180 144 154)">
+                  <text
+                    x="137"
+                    y="156"
+                    fill="#e63946"
+                    font-family="Space Grotesk, sans-serif"
+                    font-weight="800"
+                    font-size="18"
+                  >
+                    A
+                  </text>
+                  <path
+                    d="M139 162 c0-2.8 3.6-4.2 5-1.5 c1.4-2.7 5-1.3 5 1.5 c0 3.4-5 6.4-5 6.4 s-5-3-5-6.4 Z"
+                    fill="#e63946"
+                  />
+                </g>
+
+                <!-- Simbol Hati Watermark di Tengah -->
+                <path
+                  d="M110 156 C110 156 80 137 80 117 C80 104 92 98 102 104 C106 106.5 108.5 110 110 113 C111.5 110 114 106.5 118 104 C128 98 140 104 140 117 C140 137 110 156 110 156 Z"
+                  fill="rgba(255, 92, 74, 0.14)"
+                />
+
+                <!-- Kilap Diagonal Kartu -->
+                <path
+                  d="M72 34 L106 34 L66 182 L56 182 L56 116 Z"
+                  fill="rgba(255,255,255,0.42)"
+                />
+
+                <!-- Ekspresi 1: Sedang Lari -->
+                <g class="face face-run">
+                  <ellipse cx="98" cy="112" rx="6.5" ry="7.8" fill="#1f2538" />
+                  <ellipse cx="127" cy="112" rx="6.5" ry="7.8" fill="#1f2538" />
+                  <circle cx="100" cy="109" r="2.4" fill="#fff" />
+                  <circle cx="129" cy="109" r="2.4" fill="#fff" />
+                  <path
+                    d="M90 100 L105 104"
+                    stroke="#1f2538"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M135 100 L120 104"
+                    stroke="#1f2538"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="89"
+                    cy="125"
+                    rx="6"
+                    ry="3.5"
+                    fill="rgba(255,107,129,0.5)"
+                  />
+                  <ellipse
+                    cx="136"
+                    cy="125"
+                    rx="6"
+                    ry="3.5"
+                    fill="rgba(255,107,129,0.5)"
+                  />
+                  <path
+                    d="M103 128 Q113 141 124 128 Z"
+                    fill="#b91c1c"
+                    stroke="#1f2538"
+                    stroke-width="2.4"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M107 134 Q113 139 119 134" fill="#ff7675" />
+                </g>
+
+                <!-- Ekspresi 2: Mengerem Mendadak -->
+                <g class="face face-brake">
+                  <circle
+                    cx="97"
+                    cy="112"
+                    r="8.2"
+                    fill="#fff"
+                    stroke="#1f2538"
+                    stroke-width="2.5"
+                  />
+                  <circle
+                    cx="128"
+                    cy="112"
+                    r="8.2"
+                    fill="#fff"
+                    stroke="#1f2538"
+                    stroke-width="2.5"
+                  />
+                  <circle cx="99" cy="112" r="3.4" fill="#1f2538" />
+                  <circle cx="130" cy="112" r="3.4" fill="#1f2538" />
+                  <path
+                    d="M89 98 Q97 94 104 99"
+                    stroke="#1f2538"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M121 99 Q128 94 136 98"
+                    stroke="#1f2538"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="113"
+                    cy="133"
+                    rx="7.5"
+                    ry="9"
+                    fill="#991b1b"
+                    stroke="#1f2538"
+                    stroke-width="2.4"
+                  />
+                  <path
+                    class="sweat-drop"
+                    d="M150 76 C150 76 158 88 158 93 C158 98 154.4 101 150 101 C145.6 101 142 98 142 93 C142 88 150 76 150 76 Z"
+                    fill="#38bdf8"
+                    stroke="#0284c7"
+                    stroke-width="1.8"
+                  />
+                </g>
+
+                <!-- Ekspresi 3: Berhenti & Melambai -->
+                <g class="face face-happy">
+                  <path
+                    d="M90 113 Q97 104 104 113"
+                    stroke="#1f2538"
+                    stroke-width="3.6"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M119 113 Q126 104 133 113"
+                    stroke="#1f2538"
+                    stroke-width="3.6"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                  <ellipse
+                    cx="86"
+                    cy="122"
+                    rx="6.5"
+                    ry="4"
+                    fill="rgba(255,107,129,0.58)"
+                  />
+                  <ellipse
+                    cx="137"
+                    cy="122"
+                    rx="6.5"
+                    ry="4"
+                    fill="rgba(255,107,129,0.58)"
+                  />
+                  <path
+                    d="M99 125 Q111.5 142 124 125"
+                    stroke="#1f2538"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    fill="#e63946"
+                  />
+                  <path d="M104 129 Q111.5 137 119 129" fill="#ff9f9f" />
+                </g>
+              </g>
+
+              <!-- Lengan Depan (kanan — melambai saat berhenti) -->
+              <g transform="translate(156, 114)">
+                <g class="limb arm-front-upper">
+                  <path
+                    d="M0 0 L0 26"
+                    stroke="#1f2538"
+                    stroke-width="11.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M0 0 L0 26"
+                    stroke="#36415c"
+                    stroke-width="7.5"
+                    stroke-linecap="round"
+                  />
+                  <g transform="translate(0, 26)">
+                    <g class="limb arm-front-fore">
+                      <path
+                        d="M0 0 L0 23"
+                        stroke="#1f2538"
+                        stroke-width="10.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M0 0 L0 23"
+                        stroke="#36415c"
+                        stroke-width="6.5"
+                        stroke-linecap="round"
+                      />
+                      <circle
+                        cx="0"
+                        cy="25"
+                        r="8.5"
+                        fill="#ffffff"
+                        stroke="#1f2538"
+                        stroke-width="2.6"
+                      />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="intro-skip-btn" id="introSkipBtn">
+        Lewati ⏭
+      </button>
+    </div>
+
+    <!-- Maskot Mini Interaktif di Pojok Kanan Bawah -->
+    <div class="mascot-dock hidden" id="mascotDock">
+      <div class="mascot-speech hidden" id="mascotDockBubble">
+        Halo! Siap pecah suasana?
+      </div>
+      <div class="mascot-dock-row">
+        <button
+          type="button"
+          class="replay-intro-pill"
+          id="replayIntroBtn"
+          title="Putar ulang animasi maskot"
+        >
+          ↺ Intro
+        </button>
+        <button
+          type="button"
+          class="mascot-dock-btn"
+          id="mascotDockBtn"
+          title="Ketuk maskot!"
+          aria-label="Maskot Obrolin"
+        >
+          <span class="mini-card-mascot" aria-hidden="true">
+            <span class="mini-suit">A♥</span>
+            <span class="mini-face"> <i></i><i></i> </span>
+            <span class="mini-smile"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+      <button
+        type="button"
+        class="brand"
+        id="brandHomeBtn"
+        title="Kembali ke Beranda"
+      >
+        <span class="brand-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+          >
+            <rect x="4" y="4" width="12" height="16" rx="2.5"></rect>
+            <path
+              d="M9 4h8a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 17 20"
+            ></path>
+          </svg>
+        </span>
+        <span class="brand-text">Obrolin<span class="brand-dot">.</span></span>
+      </button>
+
+      <!-- Badge Creator + Maskot Ngoding -> Ngopi -> Senyum -->
+      <div class="creator-badge" aria-label="Creator= Bhawana Madawa">
+        <svg
+          class="creator-mascot"
+          viewBox="0 0 118 76"
+          width="64"
+          height="41"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient
+              id="cmCardFill"
+              x1="33"
+              y1="10"
+              x2="77"
+              y2="64"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#fffdf9" />
+              <stop offset="100%" stop-color="#efe6d8" />
+            </linearGradient>
+            <linearGradient
+              id="cmBandGrad"
+              x1="33"
+              y1="17"
+              x2="77"
+              y2="23"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#ff6b4a" />
+              <stop offset="100%" stop-color="#e63946" />
+            </linearGradient>
+            <linearGradient
+              id="cmScreenGlow"
+              x1="102"
+              y1="45"
+              x2="64"
+              y2="45"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Sinar Layar Laptop (aktif saat ngoding) -->
+          <polygon
+            class="cm-glow-cone"
+            points="93,59 104,31 66,24 64,58"
+            fill="url(#cmScreenGlow)"
+          />
+
+          <!-- Simbol Kode Mini (aktif saat ngoding) -->
+          <text
+            class="cm-code-tag"
+            x="74"
+            y="33"
+            fill="#38bdf8"
+            font-family="Space Grotesk, sans-serif"
+            font-size="9"
+            font-weight="800"
+          >
+            &lt;/&gt;
+          </text>
+
+          <!-- Badan Maskot Kartu Remi -->
+          <g class="cm-card-torso">
+            <path
+              d="M33 18 Q25 15 20 19 Q26 22 33 21 Z"
+              fill="#ff5e4d"
+              stroke="#1f2538"
+              stroke-width="1.3"
+            />
+            <rect
+              x="31"
+              y="12"
+              width="44"
+              height="53"
+              rx="7"
+              fill="#d8cbb8"
+              stroke="#1f2538"
+              stroke-width="1.8"
+            />
+            <rect
+              x="33"
+              y="10"
+              width="44"
+              height="53"
+              rx="7"
+              fill="url(#cmCardFill)"
+              stroke="#1f2538"
+              stroke-width="1.8"
+            />
+            <rect
+              x="33"
+              y="17"
+              width="44"
+              height="5.5"
+              fill="url(#cmBandGrad)"
+              stroke="#1f2538"
+              stroke-width="1.2"
+            />
+
+            <!-- Sudut Kartu A ♥ -->
+            <text
+              x="36.5"
+              y="30.5"
+              fill="#e63946"
+              font-family="Space Grotesk, sans-serif"
+              font-weight="800"
+              font-size="8.2"
+            >
+              A
+            </text>
+            <path
+              d="M37 33.8 c0-1.2 1.6-1.8 2.2-0.6 c0.6-1.2 2.2-0.6 2.2 0.6 c0 1.4-2.2 2.7-2.2 2.7 s-2.2-1.3-2.2-2.7 Z"
+              fill="#e63946"
+            />
+
+            <!-- Heart watermark -->
+            <path
+              d="M55 54 C55 54 43 46.5 43 38.5 C43 33.8 47.6 31.4 51.6 33.8 C53.2 34.8 54.4 36.2 55 37.3 C55.6 36.2 56.8 34.8 58.4 33.8 C62.4 31.4 67 33.8 67 38.5 C67 46.5 55 54 55 54 Z"
+              fill="rgba(255, 92, 74, 0.14)"
+            />
+
+            <!-- Wajah 1: Fokus Ngoding -->
+            <g class="cm-face cm-face-code">
+              <ellipse cx="49" cy="39.5" rx="2.9" ry="3.3" fill="#1f2538" />
+              <ellipse cx="62" cy="39.5" rx="2.9" ry="3.3" fill="#1f2538" />
+              <circle cx="50.2" cy="38.4" r="1.1" fill="#fff" />
+              <circle cx="63.2" cy="38.4" r="1.1" fill="#fff" />
+              <path
+                d="M45 34.5 L51.5 35.8"
+                stroke="#1f2538"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M65.5 34.5 L59 35.8"
+                stroke="#1f2538"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M51.5 47.5 Q55.5 46.3 59 47.5"
+                stroke="#1f2538"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Wajah 2: Merem Nikmat Ngopi -->
+            <g class="cm-face cm-face-sip">
+              <path
+                d="M45.5 39.8 Q48.5 36.4 51.5 39.8"
+                stroke="#1f2538"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M58.5 39.8 Q61.5 36.4 64.5 39.8"
+                stroke="#1f2538"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <ellipse
+                cx="43.5"
+                cy="44"
+                rx="3"
+                ry="1.8"
+                fill="rgba(255,107,129,0.55)"
+              />
+              <ellipse
+                cx="66.5"
+                cy="44"
+                rx="3"
+                ry="1.8"
+                fill="rgba(255,107,129,0.55)"
+              />
+              <ellipse
+                cx="52.5"
+                cy="47.2"
+                rx="2.6"
+                ry="2.2"
+                fill="#e63946"
+                stroke="#1f2538"
+                stroke-width="1.2"
+              />
+            </g>
+
+            <!-- Wajah 3: Senyum & Kedip ke Kamera -->
+            <g class="cm-face cm-face-smile">
+              <ellipse
+                class="cm-eye-left"
+                cx="48.5"
+                cy="39"
+                rx="3.1"
+                ry="3.5"
+                fill="#1f2538"
+              />
+              <circle cx="49.5" cy="37.6" r="1.2" fill="#fff" />
+              <g class="cm-eye-wink">
+                <ellipse cx="61.5" cy="39" rx="3.1" ry="3.5" fill="#1f2538" />
+                <circle cx="62.5" cy="37.6" r="1.2" fill="#fff" />
+              </g>
+              <path
+                class="cm-wink-arc"
+                d="M58.2 39.5 Q61.5 36.2 64.8 39.5"
+                stroke="#1f2538"
+                stroke-width="2"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <ellipse
+                cx="43"
+                cy="44"
+                rx="3.2"
+                ry="1.9"
+                fill="rgba(255,107,129,0.62)"
+              />
+              <ellipse
+                cx="67"
+                cy="44"
+                rx="3.2"
+                ry="1.9"
+                fill="rgba(255,107,129,0.62)"
+              />
+              <path
+                d="M49.5 45.8 Q55 53 60.5 45.8 Z"
+                fill="#e63946"
+                stroke="#1f2538"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path d="M52 47.6 Q55 50.6 58 47.6" fill="#ff9f9f" />
+            </g>
+          </g>
+
+          <!-- Percikan Bintang (muncul saat senyum ke kamera) -->
+          <text
+            class="cm-spark"
+            x="76"
+            y="16"
+            fill="#ffb347"
+            font-size="11"
+            font-weight="800"
+          >
+            ✦
+          </text>
+
+          <!-- Laptop Mini -->
+          <g class="cm-laptop">
+            <rect
+              x="68"
+              y="58"
+              width="28"
+              height="3.8"
+              rx="1.6"
+              fill="#cbd5e1"
+              stroke="#1f2538"
+              stroke-width="1.4"
+            />
+            <polygon
+              points="94,59.5 105,31 110,32.2 98.5,60"
+              fill="#2c344d"
+              stroke="#1f2538"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <line
+              x1="94.5"
+              y1="58"
+              x2="104.5"
+              y2="32.5"
+              stroke="#38bdf8"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <circle cx="104.2" cy="46.5" r="1.4" fill="#ffb347" />
+          </g>
+
+          <!-- Tangan Ngetik -->
+          <circle
+            class="cm-hand cm-hand-type-l"
+            cx="74"
+            cy="56.5"
+            r="3.9"
+            fill="#ffffff"
+            stroke="#1f2538"
+            stroke-width="1.7"
+          />
+          <circle
+            class="cm-hand cm-hand-type-r"
+            cx="84.5"
+            cy="56.5"
+            r="3.9"
+            fill="#ffffff"
+            stroke="#1f2538"
+            stroke-width="1.7"
+          />
+
+          <!-- Cangkir Kopi + Uap + Tangan Pemegang -->
+          <g class="cm-mug-group">
+            <g class="cm-steam">
+              <path
+                d="M16 45 Q14 41 16.5 37"
+                stroke="#ffb347"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M20.5 44 Q22.5 39.5 20 35"
+                stroke="#ffe5d0"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                fill="none"
+              />
+            </g>
+            <path
+              d="M24 51.5 C29 51.5 29 58 24 58"
+              stroke="#1f2538"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <rect
+              x="11.5"
+              y="48"
+              width="13"
+              height="13"
+              rx="2.6"
+              fill="#ff6b4a"
+              stroke="#1f2538"
+              stroke-width="1.6"
+            />
+            <ellipse
+              cx="18"
+              cy="48.5"
+              rx="6.5"
+              ry="1.8"
+              fill="#4a2c2a"
+              stroke="#1f2538"
+              stroke-width="1.2"
+            />
+            <path
+              d="M16.2 54.5 c0-0.9 1.2-1.4 1.8-0.5 c0.6-0.9 1.8-0.4 1.8 0.5 c0 1.2-1.8 2.1-1.8 2.1 s-1.8-0.9-1.8-2.1 Z"
+              fill="#fffdf9"
+            />
+            <circle
+              cx="26.5"
+              cy="55"
+              r="3.8"
+              fill="#ffffff"
+              stroke="#1f2538"
+              stroke-width="1.7"
+            />
+          </g>
+
+          <!-- Meja -->
+          <rect
+            x="4"
+            y="61"
+            width="110"
+            height="6.5"
+            rx="3.2"
+            fill="#232942"
+            stroke="#1f2538"
+            stroke-width="1.5"
+          />
+          <line
+            x1="10"
+            y1="62.8"
+            x2="108"
+            y2="62.8"
+            stroke="rgba(255,255,255,0.12)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <div class="creator-text">
+          <span class="creator-label">Creator=</span>
+          <strong class="creator-name">Bhawana Madawa</strong>
+        </div>
+      </div>
+
+      <nav class="nav-actions" aria-label="Menu utama">
+        <button
+          type="button"
+          class="nav-btn"
+          id="openFavBtn"
+          title="Kartu Favorit"
+        >
+          <span>❤️</span>
+          <span class="nav-label">Favorit</span>
+          <span class="badge-count" id="favCountBadge">0</span>
+        </button>
+        <button
+          type="button"
+          class="nav-btn"
+          id="openCustomBtn"
+          title="Buat Kartu Sendiri"
+        >
+          <span>➕</span>
+          <span class="nav-label">Buat Kartu</span>
+        </button>
+        <button
+          type="button"
+          class="nav-btn"
+          id="openRulesBtn"
+          title="Cara Main"
+        >
+          <span>❓</span>
+          <span class="nav-label">Aturan</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          id="soundToggleBtn"
+          title="Aktifkan/Matikan Suara"
+          aria-label="Toggle suara"
+        >
+          🔊
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggleBtn"
+          title="Ganti Tema Gelap/Terang"
+          aria-label="Toggle tema"
+        >
+          ☀️
+        </button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- ==================== VIEW 1: BERANDA / LOBBY ==================== -->
+      <section id="lobbyView" class="view">
+        <div class="hero hero-pre-reveal" id="heroSection">
+          <div class="hero-copy">
+            <span class="pill-tag hero-item"
+              >✨ Tanpa Daftar • Bisa Tambah Kartu • Siap Main</span
+            >
+            <h1 class="hero-title">
+              <span class="title-mask"
+                ><span class="title-line">Buka kartu, pecah</span></span
+              >
+              <span class="title-mask"
+                ><span class="title-line"
+                  >suasana,
+                  <span class="gradient-text shimmer-text">ngobrol</span></span
+                ></span
+              >
+              <span class="title-mask"
+                ><span class="title-line"
+                  ><span class="gradient-text shimmer-text"
+                    >makin seru.</span
+                  ></span
+                ></span
+              >
+            </h1>
+            <p class="hero-desc hero-item">
+              Dari pertanyaan receh buat tongkrongan sampai
+              <em>deep talk</em> tengah malam. Pilih deck sesuai
+              <em>vibe</em> kamu, acak giliran teman, dan biarkan obrolan
+              mengalir alami.
+            </p>
+            <div class="hero-cta hero-item">
+              <button type="button" class="btn btn-primary" id="quickPlayBtn">
+                🎲 Main Acak Sekarang
+              </button>
+              <button type="button" class="btn btn-ghost" id="scrollToDecksBtn">
+                Pilih Deck ↓
+              </button>
+            </div>
+            <div class="hero-stats hero-item">
+              <div>
+                <strong id="totalDeckStat">5</strong>
+                <span>Kategori Deck</span>
+              </div>
+              <div>
+                <strong id="totalCardStat">60+</strong>
+                <span>Kartu Siap Main</span>
+              </div>
+              <div>
+                <strong>3 Level</strong>
+                <span>Santai • Seru • Dalam</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ilustrasi Tumpukan Kartu Interaktif di Hero (Bisa Diklik & 3D Tilt) -->
+          <div
+            class="hero-visual"
+            id="heroVisual"
+            title="Ketuk untuk mengintip kartu preview lain"
+          >
+            <div class="hero-card-stack" id="heroCardStack">
+              <div class="preview-card preview-back-2" data-preview="2">
+                <div class="preview-front-top">
+                  <span class="preview-tag">🌙 Deep Talk</span>
+                  <span class="preview-level">Dalam</span>
+                </div>
+                <p>
+                  Kapan terakhir kali kamu merasa benar-benar bangga pada dirimu
+                  sendiri?
+                </p>
+                <div class="preview-front-foot">
+                  Ketuk kartu untuk intip lainnya ↻
+                </div>
+              </div>
+              <div class="preview-card preview-back-1" data-preview="1">
+                <div class="preview-front-top">
+                  <span class="preview-tag">💛 PDKT & Pasangan</span>
+                  <span class="preview-level">Santai</span>
+                </div>
+                <p>
+                  Hal kecil apa dari seseorang yang paling cepat bikin kamu
+                  nyaman?
+                </p>
+                <div class="preview-front-foot">
+                  Ketuk kartu untuk intip lainnya ↻
+                </div>
+              </div>
+              <div class="preview-card preview-front" data-preview="0">
+                <div class="preview-front-top">
+                  <span class="preview-tag">😂 Tongkrongan</span>
+                  <span class="preview-level">Seru</span>
+                </div>
+                <p>
+                  Kalau hidupmu dijadikan film komedi, adegan mana yang paling
+                  wajib masuk trailer?
+                </p>
+                <div class="preview-front-foot">
+                  Ketuk kartu untuk intip lainnya ↻
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pilihan Deck -->
+        <section class="decks-section" id="decksSection">
+          <div class="section-head">
+            <div>
+              <h2>Pilih Vibe Obrolanmu</h2>
+              <p>
+                Setiap deck punya level <strong>Santai</strong>,
+                <strong>Seru</strong>, dan <strong>Dalam</strong> yang bisa
+                difilter kapan saja.
+              </p>
+            </div>
+          </div>
+          <div class="deck-grid" id="deckGrid"></div>
+        </section>
+
+        <!-- Cara Main Singkat -->
+        <section class="steps-section">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Pilih Deck & Pemain</h3>
+            <p>
+              Pilih kategori sesuai suasana. Masukkan nama temanmu kalau mau
+              fitur acak giliran otomatis.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Ketuk & Geser Kartu</h3>
+            <p>
+              Ketuk kartu untuk membaliknya, geser kiri/kanan di HP (atau pakai
+              tombol panah keyboard).
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Tambah <em>Inside Joke</em></h3>
+            <p>
+              Bikin kartumu sendiri lewat tombol
+              <strong>Buat Kartu</strong>—otomatis tersimpan di browsermu.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== VIEW 2: ARENA PERMAINAN ==================== -->
+      <section id="gameView" class="view hidden">
+        <div class="game-topbar">
+          <button type="button" class="btn btn-soft btn-sm" id="backToLobbyBtn">
+            ← Ganti Deck
+          </button>
+
+          <div class="active-deck-pill" id="activeDeckPill">
+            <span id="activeDeckEmoji">🔥</span>
+            <span id="activeDeckName">Ice Breaking</span>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-soft btn-sm"
+            id="togglePlayersBtn"
+          >
+            👥 Pemain <span id="playerCountLabel">(0)</span>
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressLabel">1 / 12</span>
+        </div>
+
+        <!-- Baris Filter Level & Timer -->
+        <div class="game-toolbar">
+          <div
+            class="chip-group"
+            id="levelFilters"
+            role="group"
+            aria-label="Filter level kartu"
+          >
+            <button type="button" class="chip is-active" data-level="all">
+              Semua
+            </button>
+            <button type="button" class="chip" data-level="santai">
+              Santai
+            </button>
+            <button type="button" class="chip" data-level="seru">Seru</button>
+            <button type="button" class="chip" data-level="dalam">Dalam</button>
+          </div>
+
+          <div class="timer-controls">
+            <span class="toolbar-label">⏱️ Timer:</span>
+            <button type="button" class="chip timer-chip" data-seconds="10">
+              10d
+            </button>
+            <button type="button" class="chip timer-chip" data-seconds="30">
+              30d
+            </button>
+            <button type="button" class="chip timer-chip" data-seconds="60">
+              60d
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Pemain (Collapsible) -->
+        <div class="player-bar hidden" id="playerBar">
+          <form id="addPlayerForm" class="player-form">
+            <input
+              type="text"
+              id="playerNameInput"
+              placeholder="Ketik nama teman lalu Enter..."
+              maxlength="20"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
+          </form>
+          <div class="player-chips" id="playerChips"></div>
+        </div>
+
+        <!-- Banner Giliran Pemain -->
+        <div class="turn-banner hidden" id="turnBanner">
+          <span>Giliran menjawab: <strong id="currentTurnName">-</strong></span>
+          <button
+            type="button"
+            class="turn-reroll"
+            id="randomTurnBtn"
+            title="Acak siapa yang kena"
+          >
+            🎲 Acak
+          </button>
+        </div>
+
+        <!-- Widget Timer Aktif -->
+        <div class="timer-widget hidden" id="timerWidget">
+          <div class="timer-info">
+            <span id="timerDisplay">30</span><small>detik</small>
+          </div>
+          <div class="timer-bar-track">
+            <div class="timer-bar-fill" id="timerBarFill"></div>
+          </div>
+          <button
+            type="button"
+            class="timer-stop-btn"
+            id="timerStopBtn"
+            title="Hentikan Timer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Area Tumpukan Kartu 3D -->
+        <div class="card-stage" id="cardStage">
+          <div class="stack-card stack-back-2" aria-hidden="true"></div>
+          <div class="stack-card stack-back-1" aria-hidden="true"></div>
+
+          <div class="card-drag-wrap" id="activeCardWrap">
+            <div class="flip-card" id="flipCard">
+              <div class="flip-card-inner" id="flipCardInner">
+                <!-- SISI DEPAN (Kartu Tertutup) -->
+                <div class="card-face card-cover">
+                  <div class="cover-pattern" aria-hidden="true"></div>
+                  <div class="cover-top">
+                    <span class="cover-badge" id="coverLevelBadge">SERU</span>
+                    <span class="cover-index" id="coverIndexBadge">#01</span>
+                  </div>
+                  <div class="cover-center">
+                    <div class="cover-emoji" id="coverDeckEmoji">🔥</div>
+                    <h3 id="coverDeckTitle">Ice Breaking</h3>
+                    <p class="cover-hint">
+                      Ketuk kartu atau tekan Spasi untuk membuka
+                    </p>
+                  </div>
+                  <div class="cover-bottom">
+                    <span>Obrolin.</span>
+                  </div>
+                </div>
+
+                <!-- SISI BELAKANG (Pertanyaan Terbuka) -->
+                <div class="card-face card-content">
+                  <div class="content-top">
+                    <div class="content-badges">
+                      <span class="level-pill" id="cardLevelPill">Santai</span>
+                      <span class="deck-mini-pill" id="cardDeckMini"
+                        >🔥 Ice Breaking</span
+                      >
+                    </div>
+                    <button
+                      type="button"
+                      class="card-del-custom hidden"
+                      id="deleteCurrentCustomBtn"
+                      title="Hapus kartu buatan ini"
+                    >
+                      🗑️
+                    </button>
+                  </div>
+
+                  <div class="content-body">
+                    <p class="prompt-text" id="cardPromptText">
+                      Pertanyaan akan muncul di sini...
+                    </p>
+                    <div class="bonus-box" id="cardBonusBox">
+                      <span class="bonus-label">Bonus Obrolan</span>
+                      <p id="cardBonusText"></p>
+                    </div>
+                  </div>
+
+                  <div class="content-bottom">
+                    <span class="custom-flag hidden" id="customCardFlag"
+                      >✨ Kartu Buatanmu</span
+                    >
+                    <span class="flip-back-hint"
+                      >Ketuk untuk tutup kembali</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Kontrol Kartu -->
+        <div class="game-controls">
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="prevCardBtn"
+            title="Kartu Sebelumnya (←)"
+          >
+            ← <span>Sebelum</span>
+          </button>
+          <button
+            type="button"
+            class="ctrl-btn ctrl-main"
+            id="flipCardBtn"
+            title="Buka/Tutup Kartu (Spasi)"
+          >
+            🔄 <span id="flipBtnLabel">Buka Kartu</span>
+          </button>
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="shuffleDeckBtn"
+            title="Acak Urutan (S)"
+          >
+            🔀 <span>Acak</span>
+          </button>
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="favCardBtn"
+            title="Simpan ke Favorit (F)"
+          >
+            <span id="favIcon">🤍</span> <span>Simpan</span>
+          </button>
+          <button
+            type="button"
+            class="ctrl-btn ctrl-next"
+            id="nextCardBtn"
+            title="Kartu Berikutnya (→)"
+          >
+            <span>Lanjut</span> →
+          </button>
+        </div>
+
+        <p class="shortcuts-hint">
+          Pintasan keyboard: <kbd>Spasi</kbd> balik • <kbd>←</kbd>
+          <kbd>→</kbd> pindah • <kbd>S</kbd> acak • <kbd>F</kbd> favorit
+        </p>
+      </section>
+    </main>
+
+    <!-- ==================== MODAL: BUAT KARTU SENDIRI ==================== -->
+    <div
+      class="modal-backdrop hidden"
+      id="customModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="customModalTitle"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="customModalTitle">➕ Tambah Kartu Sendiri</h2>
+          <button
+            type="button"
+            class="modal-close"
+            data-close="customModal"
+            aria-label="Tutup"
+          >
+            ✕
+          </button>
+        </div>
+        <form id="customCardForm" class="custom-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customDeckSelect">Kategori Deck</label>
+              <select id="customDeckSelect" required></select>
+            </div>
+            <div class="form-group">
+              <label for="customLevelSelect">Level</label>
+              <select id="customLevelSelect" required>
+                <option value="santai">Santai</option>
+                <option value="seru" selected>Seru</option>
+                <option value="dalam">Dalam</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="customQuestionInput">Pertanyaan / Tantangan</label>
+            <textarea
+              id="customQuestionInput"
+              rows="3"
+              placeholder="Contoh: Siapa di tongkrongan ini yang paling mungkin salah naik angkot atau nyasar di kota sendiri?"
+              maxlength="220"
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label for="customBonusInput">Bonus Obrolan (Opsional)</label>
+            <input
+              type="text"
+              id="customBonusInput"
+              placeholder="Contoh: Ceritain kejadian paling kocaknya!"
+              maxlength="140"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary full-width">
+            Simpan ke Deck
+          </button>
+        </form>
+
+        <div class="modal-divider"></div>
+        <div class="saved-section">
+          <h3>Kartu Buatanmu (<span id="customCountLabel">0</span>)</h3>
+          <div class="saved-list" id="customCardsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: KARTU FAVORIT ==================== -->
+    <div
+      class="modal-backdrop hidden"
+      id="favModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="favModalTitle"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="favModalTitle">❤️ Kartu Favorit</h2>
+          <button
+            type="button"
+            class="modal-close"
+            data-close="favModal"
+            aria-label="Tutup"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="saved-list" id="favCardsList"></div>
+        <button
+          type="button"
+          class="btn btn-soft full-width hidden"
+          id="clearFavBtn"
+        >
+          Hapus Semua Favorit
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ATURAN MAIN ==================== -->
+    <div
+      class="modal-backdrop hidden"
+      id="rulesModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rulesModalTitle"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="rulesModalTitle">❓ Cara & Ide Aturan Main</h2>
+          <button
+            type="button"
+            class="modal-close"
+            data-close="rulesModal"
+            aria-label="Tutup"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="rules-content">
+          <div class="rule-item">
+            <strong>1. Mode Lingkaran</strong>
+            <p>
+              Duduk melingkar, pilih deck, dan nyalakan daftar
+              <em>Pemain</em> supaya giliran berputar atau diacak otomatis.
+            </p>
+          </div>
+          <div class="rule-item">
+            <strong>2. Mode <em>Hot Seat</em></strong>
+            <p>
+              Satu orang duduk jadi bintang tamu, lalu nyalakan timer
+              <strong>10d / 30d</strong> supaya jawabannya spontan tanpa mikir
+              lama.
+            </p>
+          </div>
+          <div class="rule-item">
+            <strong>3. Hak <em>Pass</em> Sehat</strong>
+            <p>
+              Kalau pertanyaan terasa terlalu pribadi, pemain boleh bilang
+              <em>"Pass"</em>. Bisa diganti tantangan ringan seperti bikin pose
+              aneh atau memuji orang di sebelahnya.
+            </p>
+          </div>
+          <div class="rule-item">
+            <strong>4. Bebas Edit di VS Code</strong>
+            <p>
+              Mau nambah ratusan pertanyaan sendiri? Langsung edit array
+              <code>DEFAULT_CARDS</code> di file <code>script.js</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: DECK SELESAI ==================== -->
+    <div
+      class="modal-backdrop hidden"
+      id="finishModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="finishModalTitle"
+    >
+      <div class="modal-box finish-box">
+        <div class="finish-emoji">🎉</div>
+        <h2 id="finishModalTitle">Deck Selesai!</h2>
+        <p>
+          Kalian sudah membuka semua kartu di
+          <strong id="finishDeckName">Deck Ini</strong>. Gimana obrolannya tadi?
+        </p>
+        <div class="finish-stats">
+          <div>
+            <strong id="finishOpenedCount">0</strong>
+            <span>Kartu Dibuka</span>
+          </div>
+          <div>
+            <strong id="finishFavCount">0</strong>
+            <span>Tersimpan ❤️</span>
+          </div>
+        </div>
+        <div class="finish-actions">
+          <button type="button" class="btn btn-primary" id="replayDeckBtn">
+            🔀 Acak & Main Lagi
+          </button>
+          <button type="button" class="btn btn-soft" id="chooseOtherDeckBtn">
+            Pilih Deck Lain
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifikasi Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Jika memindahkan semua file ke 1 folder, ubah menjadi src="script.js" -->
+    <script src="../javascript/script.js"></script>
+  </body>
+</html>
